@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduMetric — Student Performance Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">E</span><span>EduMetric</span></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#predictor"><span>⌁</span> Prediction tool</a>
+      <a class="nav-item" href="#how-it-works"><span>◷</span> How it works</a>
+      <div class="sidebar-bottom">
+        <div class="help-icon">?</div>
+        <div><strong>Need help?</strong><small>Check the project README</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
+        <div class="top-right"><span class="status-dot"></span> ML model ready <div class="avatar">S</div></div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <div class="eyebrow">STUDENT ANALYTICS · MACHINE LEARNING</div>
+          <h1>Understand performance.<br><span>Unlock potential.</span></h1>
+          <p class="intro">Estimate academic performance using learning habits and classroom indicators. Get a score forecast with practical ways to improve.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-card"><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hero-card-line"></div><div class="hero-card-line short"></div></div>
+          <div class="floating-star">✦</div><div class="floating-dot"></div>
+        </div>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card"><div class="stat-icon purple">⌁</div><div><small>MODEL TYPE</small><strong>Random Forest</strong><span>Regression algorithm</span></div></article>
+        <article class="stat-card"><div class="stat-icon blue">◎</div><div><small>INPUT FACTORS</small><strong>06 indicators</strong><span>Learning & academic habits</span></div></article>
+        <article class="stat-card"><div class="stat-icon green">↗</div><div><small>OUTPUT</small><strong>Score estimate</strong><span>0–100 scale</span></div></article>
+      </section>
+
+      <section class="workspace-grid" id="predictor">
+        <div class="panel form-panel">
+          <div class="panel-heading"><div><div class="eyebrow">PREDICTION WORKSPACE</div><h2>Student profile</h2><p>Enter the student's details to generate an estimate.</p></div><span class="step">01 <i>/ 02</i></span></div>
+          <form id="prediction-form">
+            <div class="fields">
+              <label class="field"><span>Attendance <b>%</b></span><input name="attendance" type="number" min="0" max="100" value="85" required><small>Percentage of classes attended</small></label>
+              <label class="field"><span>Daily study hours <b>hrs</b></span><input name="study_hours" type="number" min="0" max="16" step="0.5" value="3" required><small>Average focused study time</small></label>
+              <label class="field"><span>Previous score <b>/100</b></span><input name="previous_score" type="number" min="0" max="100" value="72" required><small>Most recent exam or assessment</small></label>
+              <label class="field"><span>Assignment completion <b>%</b></span><input name="assignment_completion" type="number" min="0" max="100" value="80" required><small>Assignments submitted on time</small></label>
+              <label class="field"><span>Sleep per night <b>hrs</b></span><input name="sleep_hours" type="number" min="0" max="12" step="0.5" value="7.5" required><small>Average hours of sleep</small></label>
+              <label class="field"><span>Class participation <b>%</b></span><input name="class_participation" type="number" min="0" max="100" value="70" required><small>Engagement in class activities</small></label>
+            </div>
+            <div class="form-footer"><span><span class="lock">◇</span> Demo data stays on this local app</span><button type="submit" id="submit-btn">Predict performance <span>→</span></button></div>
+          </form>
+        </div>
+
+        <div class="panel result-panel" id="results">
+          <div class="result-top"><div><div class="eyebrow">PREDICTION RESULT</div><h2>Your forecast</h2></div><span class="result-badge">LIVE MODEL</span></div>
+          <div id="empty-state" class="empty-state"><div class="empty-graphic"><div class="empty-ring">✦</div></div><h3>Insights will appear here</h3><p>Complete the student profile and run the model to see the predicted score and recommendations.</p><div class="empty-foot"><span>✧</span> Powered by machine learning</div></div>
+          <div id="result-content" class="result-content hidden">
+            <div class="score-wrap"><div class="score-number"><strong id="score">--</strong><span>/ 100</span></div><div class="score-caption">Estimated final score</div></div>
+            <div class="meter"><div id="meter-fill"></div></div>
+            <div class="risk-row"><span>Performance outlook</span><strong id="risk-label">--</strong></div>
+            <div class="recommendations"><h3>Recommended next steps</h3><ul id="suggestions"></ul></div>
+            <p class="disclaimer" id="note"></p>
+          </div>
+          <div id="error" class="error hidden"></div>
+        </div>
+      </section>
+
+      <section class="how" id="how-it-works">
+        <div><div class="eyebrow">BEHIND THE PREDICTION</div><h2>How it works</h2><p>The app uses a supervised machine learning workflow to estimate a score from six input indicators.</p></div>
+        <div class="how-steps"><div><b>1</b><strong>Input</strong><span>Student indicators are entered</span></div><div><b>2</b><strong>Predict</strong><span>Random Forest model processes data</span></div><div><b>3</b><strong>Improve</strong><span>Suggestions highlight areas to work on</span></div></div>
+      </section>
+      <footer>EduMetric <span>·</span> Student Performance Prediction <span>·</span> Academic demo project</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
